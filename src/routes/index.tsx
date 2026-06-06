@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { UploadSlot } from "@/components/UploadSlot";
 import { Linkedin, Mail, ArrowRight, Cpu, Wifi, Bot, Sparkles, Lightbulb, Trophy, Mic2, Leaf, Radio, Wrench, Sigma } from "lucide-react";
 import { projects } from "@/lib/projects";
+import profilePhoto from "@/assets/priyanshu-profile.jpeg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -127,12 +128,11 @@ function Hero() {
           <div className="relative">
             <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-gold/30 to-forest/20 blur-xl -z-10" />
             <div className="rounded-[2rem] bg-card p-3 shadow-[var(--shadow-soft)] border border-border">
-              <UploadSlot
-                storageKey="profile-photo"
-                label="Upload Profile Photo"
-                placeholderLabel="Profile Photo"
-                aspect="aspect-[4/5]"
-                className="rounded-[1.5rem]"
+              <img
+                src={profilePhoto.url}
+                alt="Priyanshu Anand"
+                className="aspect-[4/5] w-full rounded-[1.5rem] object-cover"
+                loading="eager"
               />
             </div>
             {/* Floating skill icons around the profile photo */}
