@@ -3,6 +3,9 @@ import { UploadSlot } from "@/components/UploadSlot";
 import { Linkedin, Mail, ArrowRight, Cpu, Wifi, Bot, Sparkles, Lightbulb, Trophy, Mic2, Leaf, Radio, Wrench, Sigma } from "lucide-react";
 import { projects } from "@/lib/projects";
 import profilePhoto from "@/assets/priyanshu-profile.jpeg.asset.json";
+import healthHerd1 from "@/assets/health-herd-1.jpeg.asset.json";
+import healthHerd2 from "@/assets/health-herd-2.jpeg.asset.json";
+import healthHerd3 from "@/assets/health-herd-3.jpeg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -254,10 +257,16 @@ function Featured() {
           </div>
         </div>
         <div className="lg:col-span-2 space-y-4">
-          <UploadSlot storageKey="health-herd-1" label="Upload Health Herd Image 1" placeholderLabel="Project Image" aspect="aspect-[4/3]" />
+          <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-beige">
+            <img src={healthHerd1.url} alt="Health Herd prototype with dashboard" loading="lazy" className="h-full w-full object-cover" />
+          </div>
           <div className="grid grid-cols-2 gap-4">
-            <UploadSlot storageKey="health-herd-2" label="Image 2" placeholderLabel="Project Image" aspect="aspect-square" />
-            <UploadSlot storageKey="health-herd-3" label="Image 3" placeholderLabel="Project Image" aspect="aspect-square" />
+            <div className="aspect-square w-full overflow-hidden rounded-2xl border border-border bg-beige">
+              <img src={healthHerd2.url} alt="Health Herd device showing animal detection" loading="lazy" className="h-full w-full object-cover" />
+            </div>
+            <div className="aspect-square w-full overflow-hidden rounded-2xl border border-border bg-beige">
+              <img src={healthHerd3.url} alt="Health Herd wearable belt prototype" loading="lazy" className="h-full w-full object-cover" />
+            </div>
           </div>
         </div>
       </div>
