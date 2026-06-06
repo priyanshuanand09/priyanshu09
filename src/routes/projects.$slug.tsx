@@ -102,17 +102,30 @@ function ProjectPage() {
         <p className="mt-6 text-foreground/85 leading-relaxed text-lg max-w-3xl">{project.overview}</p>
 
         {/* Images */}
-        <div className={`mt-10 grid gap-5 ${project.imageSlots.length === 1 ? "grid-cols-1" : "md:grid-cols-3"}`}>
-          {project.imageSlots.map((slot) => (
-            <UploadSlot
-              key={slot.storageKey}
-              storageKey={slot.storageKey}
-              label={slot.label}
-              placeholderLabel="Project Image"
-              aspect={project.imageSlots.length === 1 ? "aspect-[16/9]" : "aspect-[4/3]"}
-            />
-          ))}
-        </div>
+        {project.images && project.images.length > 0 ? (
+          <div className={`mt-10 grid gap-5 ${project.images.length === 1 ? "grid-cols-1" : "md:grid-cols-3"}`}>
+            {project.images.map((img) => (
+              <div
+                key={img.url}
+                className={`w-full overflow-hidden rounded-2xl border border-border bg-beige ${project.images!.length === 1 ? "aspect-[16/9]" : "aspect-[4/3]"}`}
+              >
+                <img src={img.url} alt={img.alt} loading="lazy" className="h-full w-full object-cover" />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className={`mt-10 grid gap-5 ${project.imageSlots.length === 1 ? "grid-cols-1" : "md:grid-cols-3"}`}>
+            {project.imageSlots.map((slot) => (
+              <UploadSlot
+                key={slot.storageKey}
+                storageKey={slot.storageKey}
+                label={slot.label}
+                placeholderLabel="Project Image"
+                aspect={project.imageSlots.length === 1 ? "aspect-[16/9]" : "aspect-[4/3]"}
+              />
+            ))}
+          </div>
+        )}
 
         <div className="mt-12 grid md:grid-cols-3 gap-6">
           <div className="md:col-span-2 space-y-8">
