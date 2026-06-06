@@ -9,17 +9,12 @@ interface Props {
   className?: string;
 }
 
+// Owner mode is baked in at build time via VITE_OWNER_MODE=true.
+// It cannot be toggled at runtime by visitors, preventing URL-based bypass.
+const OWNER_MODE = import.meta.env.VITE_OWNER_MODE === "true";
+
 function useOwnerMode() {
-  const [owner, setOwner] = useState(false);
-  useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("owner") === "1") localStorage.setItem("owner-mode", "1");
-      if (params.get("owner") === "0") localStorage.removeItem("owner-mode");
-      setOwner(localStorage.getItem("owner-mode") === "1");
-    } catch {}
-  }, []);
-  return owner;
+  return OWNER_MODE;
 }
 
 export function UploadSlot({
