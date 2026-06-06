@@ -171,3 +171,14 @@
 @utility text-balance {
   text-wrap: balance;
 }
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+@keyframes float-soft-alt {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(8px) rotate(-2deg); }
+}
+.animate-float { animation: float-soft 6s ease-in-out infinite; }
+.animate-float-alt { animation: float-soft-alt 7s ease-in-out infinite; }
