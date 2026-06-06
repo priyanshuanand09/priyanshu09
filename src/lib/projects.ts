@@ -1,5 +1,8 @@
 import type { LucideIcon } from "lucide-react";
 import { Activity, Bot, Leaf, Sun } from "lucide-react";
+import healthHerd1 from "@/assets/health-herd-1.jpeg.asset.json";
+import healthHerd2 from "@/assets/health-herd-2.jpeg.asset.json";
+import healthHerd3 from "@/assets/health-herd-3.jpeg.asset.json";
 
 export type Project = {
   slug: string;
@@ -15,6 +18,7 @@ export type Project = {
   achievements: { label: string; place?: string; icon?: "trophy" | "mic" }[];
   status?: string;
   imageSlots: { storageKey: string; label: string }[];
+  images?: { url: string; alt: string }[];
   icon: LucideIcon;
 };
 
@@ -65,6 +69,11 @@ export const projects: Project[] = [
       { storageKey: "health-herd-1", label: "Upload Health Herd Image 1" },
       { storageKey: "health-herd-2", label: "Upload Health Herd Image 2" },
       { storageKey: "health-herd-3", label: "Upload Health Herd Image 3" },
+    ],
+    images: [
+      { url: healthHerd1.url, alt: "Health Herd prototype with dashboard" },
+      { url: healthHerd2.url, alt: "Health Herd device showing animal detection" },
+      { url: healthHerd3.url, alt: "Health Herd wearable belt prototype" },
     ],
   },
   {
