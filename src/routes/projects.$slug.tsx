@@ -8,13 +8,34 @@ export const Route = createFileRoute("/projects/$slug")({
     const p = getProject(params.slug);
     const title = p ? `${p.title} | Priyanshu Anand` : "Project | Priyanshu Anand";
     const desc = p?.short ?? "Project by Priyanshu Anand.";
+    const url = `https://priyanshu09.lovable.app/projects/${params.slug}`;
     return {
       meta: [
         { title },
         { name: "description", content: desc },
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
+        { property: "og:url", content: url },
+        { property: "og:type", content: "article" },
       ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: p
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "CreativeWork",
+                headline: p.title,
+                name: p.title,
+                description: p.short,
+                datePublished: p.year,
+                author: { "@type": "Person", name: "Priyanshu Anand" },
+                url,
+              }),
+            },
+          ]
+        : undefined,
     };
   },
   loader: ({ params }) => {
