@@ -25,7 +25,7 @@ export const projects: Project[] = [
     year: "2025",
     icon: Activity,
     short:
-      "An IoT-based animal health monitoring and GPS tracking system designed to improve livestock and pet healthcare through real-time monitoring and intelligent insights.",
+      "IoT-based animal health and GPS tracking system for early alerts on livestock and pet wellbeing.",
     overview:
       "Health Herd is an IoT-based animal health monitoring and GPS tracking system designed to improve livestock and pet healthcare through real-time monitoring and intelligent insights.",
     story:

@@ -105,7 +105,7 @@ function Hero() {
             <span aria-hidden>👋</span> Hi, I'm
           </p>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.05] text-balance">
-            Priyanshu Anand
+            Priyanshu Anand — Student Innovator in AI, IoT &amp; Robotics
           </h1>
           <p className="mt-5 text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl">
             Student Innovator · AI, IoT & Robotics · Building technology for real-world problems · Mathematics enthusiast.
