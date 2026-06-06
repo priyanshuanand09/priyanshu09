@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Trophy, Mic2, Sparkles, Cpu, Lightbulb, ListChecks } from "lucide-react";
 import { UploadSlot } from "@/components/UploadSlot";
-import { getProject, projects } from "@/lib/projects";
+import { getProject, projects, type Project } from "@/lib/projects";
 
 export const Route = createFileRoute("/projects/$slug")({
   head: ({ params }) => {
@@ -42,7 +42,7 @@ function Chip({ children, variant = "beige" }: { children: React.ReactNode; vari
 }
 
 function ProjectPage() {
-  const { project } = Route.useLoaderData();
+  const { project } = Route.useLoaderData() as { project: Project };
 
   return (
     <main className="min-h-screen bg-background text-foreground animate-fade-in">
