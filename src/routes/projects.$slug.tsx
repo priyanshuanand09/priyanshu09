@@ -87,6 +87,7 @@ function ProjectPage() {
               key={slot.storageKey}
               storageKey={slot.storageKey}
               label={slot.label}
+              placeholderLabel="Project Image"
               aspect={project.imageSlots.length === 1 ? "aspect-[16/9]" : "aspect-[4/3]"}
             />
           ))}

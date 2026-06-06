@@ -130,6 +130,7 @@ function Hero() {
               <UploadSlot
                 storageKey="profile-photo"
                 label="Upload Profile Photo"
+                placeholderLabel="Profile Photo"
                 aspect="aspect-[4/5]"
                 className="rounded-[1.5rem]"
               />
@@ -253,10 +254,10 @@ function Featured() {
           </div>
         </div>
         <div className="lg:col-span-2 space-y-4">
-          <UploadSlot storageKey="health-herd-1" label="Upload Health Herd Image 1" aspect="aspect-[4/3]" />
+          <UploadSlot storageKey="health-herd-1" label="Upload Health Herd Image 1" placeholderLabel="Project Image" aspect="aspect-[4/3]" />
           <div className="grid grid-cols-2 gap-4">
-            <UploadSlot storageKey="health-herd-2" label="Image 2" aspect="aspect-square" />
-            <UploadSlot storageKey="health-herd-3" label="Image 3" aspect="aspect-square" />
+            <UploadSlot storageKey="health-herd-2" label="Image 2" placeholderLabel="Project Image" aspect="aspect-square" />
+            <UploadSlot storageKey="health-herd-3" label="Image 3" placeholderLabel="Project Image" aspect="aspect-square" />
           </div>
         </div>
       </div>
@@ -270,7 +271,7 @@ function ProjectCard({ slug, title, subtitle, year, description, achievement, ac
 }) {
   return (
     <article className="group rounded-3xl bg-card border border-border overflow-hidden shadow-[var(--shadow-card)] hover:-translate-y-1 hover:border-forest/30 transition-all duration-300 flex flex-col">
-      <UploadSlot storageKey={slot} label={`${title} · Upload Image`} aspect="aspect-[16/10]" className="rounded-none border-0 border-b border-border" />
+      <UploadSlot storageKey={slot} label={`${title} · Upload Image`} placeholderLabel="Project Image" aspect="aspect-[16/10]" className="rounded-none border-0 border-b border-border" />
       <div className="p-7 flex-1 flex flex-col">
         <div className="flex items-start justify-between gap-4 mb-2">
           <div>
