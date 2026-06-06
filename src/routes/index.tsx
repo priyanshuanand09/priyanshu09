@@ -146,10 +146,6 @@ function Hero() {
                 <Icon className="h-5 w-5" />
               </div>
             ))}
-            <div className="absolute -bottom-4 -left-4 rounded-2xl bg-card border border-border px-4 py-3 shadow-[var(--shadow-card)]">
-              <p className="text-xs text-muted-foreground">Currently building</p>
-              <p className="text-sm font-medium">IoT · Robotics · AI</p>
-            </div>
           </div>
         </div>
       </div>
