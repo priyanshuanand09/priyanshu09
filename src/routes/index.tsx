@@ -342,7 +342,7 @@ function Projects() {
         />
       </div>
       <p className="mt-6 text-sm text-muted-foreground">
-        Tip: click any project to read the full story, technologies, and learnings.
+        Tip: click view project to read the full story, technologies, and learnings.
       </p>
     </Section>
   );
