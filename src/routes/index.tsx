@@ -1,6 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { UploadSlot } from "@/components/UploadSlot";
-import { Linkedin, Mail, ArrowRight, Cpu, Wifi, Bot, Sparkles, Lightbulb, Trophy, Mic2, Leaf, Radio, Wrench } from "lucide-react";
+import { Linkedin, Mail, ArrowRight, Cpu, Wifi, Bot, Sparkles, Lightbulb, Trophy, Mic2, Leaf, Radio, Wrench, Sigma } from "lucide-react";
+import { projects } from "@/lib/projects";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,7 +39,7 @@ const EMAIL = "priyanshux2012@gmail.com";
 function Nav() {
   const links = [
     ["why", "Why I Build"],
-    ["featured", "HERD Health"],
+    ["featured", "Health Herd"],
     ["projects", "Projects"],
     ["building", "Building"],
     ["timeline", "Milestones"],
@@ -78,6 +79,13 @@ function Section({ id, eyebrow, title, children, className = "" }: { id?: string
 }
 
 function Hero() {
+  const floatingIcons = [
+    { Icon: Bot, label: "Robotics", className: "top-4 -left-6 md:-left-10 animate-float", delay: "0s" },
+    { Icon: Wifi, label: "IoT", className: "top-1/4 -right-7 md:-right-10 animate-float-alt", delay: "0.6s" },
+    { Icon: Cpu, label: "Arduino", className: "bottom-1/3 -left-8 md:-left-12 animate-float-alt", delay: "1.2s" },
+    { Icon: Sparkles, label: "AI", className: "bottom-8 -right-5 md:-right-8 animate-float", delay: "1.8s" },
+    { Icon: Sigma, label: "Mathematics", className: "-bottom-4 left-1/4 animate-float-alt", delay: "2.4s" },
+  ];
   return (
     <section id="top" className="relative overflow-hidden">
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-beige via-background to-background" />
@@ -87,8 +95,11 @@ function Hero() {
         <div className="md:col-span-3 animate-fade-in">
           <div className="inline-flex items-center gap-2 rounded-full bg-card border border-border px-3 py-1 text-xs text-muted-foreground mb-6">
             <span className="h-1.5 w-1.5 rounded-full bg-forest animate-pulse" />
-            Available for collaborations
+            Student. Builder. Learner.
           </div>
+          <p className="font-display text-lg md:text-xl text-muted-foreground mb-2">
+            <span aria-hidden>👋</span> Hi, I'm
+          </p>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.05] text-balance">
             Priyanshu Anand
           </h1>
@@ -123,6 +134,18 @@ function Hero() {
                 className="rounded-[1.5rem]"
               />
             </div>
+            {/* Floating skill icons around the profile photo */}
+            {floatingIcons.map(({ Icon, label, className, delay }) => (
+              <div
+                key={label}
+                aria-label={label}
+                title={label}
+                style={{ animationDelay: delay }}
+                className={`pointer-events-none absolute z-10 h-11 w-11 md:h-12 md:w-12 rounded-2xl bg-card border border-border shadow-[var(--shadow-card)] grid place-items-center text-forest ${className}`}
+              >
+                <Icon className="h-5 w-5 md:h-5.5 md:w-5.5" />
+              </div>
+            ))}
             <div className="absolute -bottom-4 -left-4 rounded-2xl bg-card border border-border px-4 py-3 shadow-[var(--shadow-card)]">
               <p className="text-xs text-muted-foreground">Currently building</p>
               <p className="text-sm font-medium">IoT · Robotics · AI</p>
