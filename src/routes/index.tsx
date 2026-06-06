@@ -1,29 +1,419 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { UploadSlot } from "@/components/UploadSlot";
+import { Linkedin, Mail, ArrowRight, Cpu, Wifi, Bot, Sparkles, Lightbulb, Trophy, Mic2, Leaf, Radio, Wrench } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "Priyanshu Anand | Student Innovator Portfolio" },
+      { name: "description", content: "Portfolio of Priyanshu Anand showcasing projects in AI, IoT, Robotics, Mathematics, Smart City Concepts, and Real-World Problem Solving." },
+      { property: "og:title", content: "Priyanshu Anand | Student Innovator Portfolio" },
+      { property: "og:description", content: "Projects in AI, IoT, Robotics, and Smart City Concepts by student innovator Priyanshu Anand." },
+      { property: "og:url", content: "/" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Priyanshu Anand",
+          jobTitle: "Student Innovator",
+          description: "Student innovator working on AI, IoT, Robotics and Mathematics projects.",
+          url: "/",
+          email: "mailto:priyanshux2012@gmail.com",
+          sameAs: ["https://www.linkedin.com/in/priyanshuanand09"],
+          knowsAbout: ["Artificial Intelligence", "IoT", "Robotics", "Mathematics", "Smart Cities"],
+        }),
+      },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const LINKEDIN = "https://www.linkedin.com/in/priyanshuanand09";
+const EMAIL = "priyanshux2012@gmail.com";
+
+function Nav() {
+  const links = [
+    ["why", "Why I Build"],
+    ["featured", "HERD Health"],
+    ["projects", "Projects"],
+    ["building", "Building"],
+    ["timeline", "Milestones"],
+    ["contact", "Contact"],
+  ];
+  return (
+    <header className="sticky top-0 z-40 backdrop-blur-md bg-background/75 border-b border-border/60">
+      <nav className="mx-auto max-w-6xl px-5 h-16 flex items-center justify-between">
+        <a href="#top" className="font-display text-lg font-semibold tracking-tight">
+          Priyanshu<span className="text-forest">.</span>
+        </a>
+        <div className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
+          {links.map(([id, label]) => (
+            <a key={id} href={`#${id}`} className="hover:text-foreground transition-colors">{label}</a>
+          ))}
+        </div>
+        <a href={`mailto:${EMAIL}`} className="hidden sm:inline-flex items-center gap-2 rounded-full bg-forest text-primary-foreground px-4 py-2 text-sm font-medium hover:opacity-90 transition">
+          <Mail className="h-4 w-4" /> Say hi
+        </a>
+      </nav>
+    </header>
+  );
+}
+
+function Section({ id, eyebrow, title, children, className = "" }: { id?: string; eyebrow?: string; title?: string; children: React.ReactNode; className?: string; }) {
+  return (
+    <section id={id} className={`mx-auto max-w-6xl px-5 py-20 md:py-28 ${className}`}>
+      {eyebrow && (
+        <div className="flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-gold font-medium mb-4">
+          <span className="h-px w-8 bg-gold/60" />{eyebrow}
+        </div>
+      )}
+      {title && <h2 className="font-display text-3xl md:text-5xl font-semibold text-balance mb-10 max-w-3xl">{title}</h2>}
+      {children}
+    </section>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="top" className="relative overflow-hidden">
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-beige via-background to-background" />
+      <div className="absolute -z-10 top-20 -right-32 h-96 w-96 rounded-full bg-forest/5 blur-3xl" />
+      <div className="absolute -z-10 top-40 -left-32 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
+      <div className="mx-auto max-w-6xl px-5 pt-16 md:pt-24 pb-20 md:pb-28 grid md:grid-cols-5 gap-10 md:gap-14 items-center">
+        <div className="md:col-span-3 animate-fade-in">
+          <div className="inline-flex items-center gap-2 rounded-full bg-card border border-border px-3 py-1 text-xs text-muted-foreground mb-6">
+            <span className="h-1.5 w-1.5 rounded-full bg-forest animate-pulse" />
+            Available for collaborations
+          </div>
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.05] text-balance">
+            Priyanshu Anand
+          </h1>
+          <p className="mt-5 text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl">
+            Student Innovator · AI, IoT & Robotics · Building technology for real-world problems · Mathematics enthusiast.
+          </p>
+          <div className="mt-8 space-y-4 text-foreground/85 max-w-xl leading-relaxed">
+            <p>Hi, I'm Priyanshu. I'm a student who enjoys learning by building things.</p>
+            <p>My interests include robotics, IoT systems, AI, and mathematics. Most of my projects begin as simple ideas, questions, or problems that make me curious.</p>
+            <p>I enjoy experimenting, creating prototypes, and learning through the process.</p>
+          </div>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-forest text-primary-foreground px-5 py-3 text-sm font-medium hover:opacity-90 transition hover-scale">
+              View Projects <ArrowRight className="h-4 w-4" />
+            </a>
+            <a href={LINKEDIN} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-card border border-border px-5 py-3 text-sm font-medium hover:border-forest/40 transition">
+              <Linkedin className="h-4 w-4" /> LinkedIn
+            </a>
+            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 rounded-full bg-card border border-border px-5 py-3 text-sm font-medium hover:border-forest/40 transition">
+              <Mail className="h-4 w-4" /> Email
+            </a>
+          </div>
+        </div>
+        <div className="md:col-span-2">
+          <div className="relative">
+            <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-gold/30 to-forest/20 blur-xl -z-10" />
+            <div className="rounded-[2rem] bg-card p-3 shadow-[var(--shadow-soft)] border border-border">
+              <UploadSlot
+                storageKey="profile-photo"
+                label="Upload Profile Photo"
+                aspect="aspect-[4/5]"
+                className="rounded-[1.5rem]"
+              />
+            </div>
+            <div className="absolute -bottom-4 -left-4 rounded-2xl bg-card border border-border px-4 py-3 shadow-[var(--shadow-card)]">
+              <p className="text-xs text-muted-foreground">Currently building</p>
+              <p className="text-sm font-medium">IoT · Robotics · AI</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WhyIBuild() {
+  return (
+    <Section id="why" eyebrow="Why I Build" title="Curiosity is where every project starts.">
+      <div className="grid md:grid-cols-3 gap-6">
+        {[
+          { icon: Lightbulb, title: "It starts with a question", text: "Sometimes I come across a problem and wonder if technology can help solve it." },
+          { icon: Wrench, title: "Built to understand", text: "Other times, I build things simply because I want to understand how they work." },
+          { icon: Sparkles, title: "Learning by doing", text: "From robots to smart city concepts to IoT-based animal health monitoring — every project has taught me something new." },
+        ].map(({ icon: Icon, title, text }) => (
+          <div key={title} className="rounded-3xl bg-card border border-border p-7 hover:border-forest/30 hover:-translate-y-1 transition-all duration-300 shadow-[var(--shadow-card)]">
+            <div className="h-11 w-11 rounded-2xl bg-forest/10 text-forest grid place-items-center mb-5">
+              <Icon className="h-5 w-5" />
+            </div>
+            <h3 className="font-display text-xl font-semibold mb-2">{title}</h3>
+            <p className="text-muted-foreground leading-relaxed text-sm">{text}</p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-10 text-foreground/80 max-w-2xl leading-relaxed italic">
+        I'm still learning, still experimenting, and still figuring things out — and that's what makes building things exciting.
+      </p>
+    </Section>
+  );
+}
+
+function Featured() {
+  const features = ["Temperature Monitoring", "Heart Rate Monitoring", "Activity Tracking", "GPS Tracking", "AI-Assisted Health Insights", "SMS Alerts", "Monitoring Dashboard"];
+  const tech = ["Arduino Uno", "Arduino Nano", "GPS Module", "GSM Module", "Sensors", "IoT", "Gemini AI"];
+  return (
+    <Section id="featured" eyebrow="Featured Project" title="HERD Health — IoT for animal wellbeing.">
+      <div className="grid lg:grid-cols-5 gap-8">
+        <div className="lg:col-span-3 space-y-6">
+          <div className="rounded-3xl bg-card border border-border p-7 md:p-9 shadow-[var(--shadow-card)]">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="text-xs font-medium bg-forest/10 text-forest px-3 py-1 rounded-full">2025</span>
+              <span className="text-xs font-medium bg-gold/15 text-[oklch(0.45_0.08_80)] px-3 py-1 rounded-full">Presented at NIT Jamshedpur</span>
+            </div>
+            <p className="text-foreground/85 leading-relaxed text-lg">
+              An IoT-based animal health monitoring and GPS tracking system designed to improve livestock and pet healthcare through real-time monitoring and intelligent insights.
+            </p>
+            <div className="mt-7">
+              <p className="text-xs uppercase tracking-wider text-muted-foreground mb-3">Features</p>
+              <div className="flex flex-wrap gap-2">
+                {features.map(f => (
+                  <span key={f} className="text-sm bg-beige border border-border rounded-full px-3 py-1.5">{f}</span>
+                ))}
+              </div>
+            </div>
+            <div className="mt-6">
+              <p className="text-xs uppercase tracking-wider text-muted-foreground mb-3">Technologies</p>
+              <div className="flex flex-wrap gap-2">
+                {tech.map(t => (
+                  <span key={t} className="text-sm text-forest border border-forest/30 rounded-full px-3 py-1.5">{t}</span>
+                ))}
+              </div>
+            </div>
+            <div className="mt-7 pt-6 border-t border-border flex items-start gap-3">
+              <Mic2 className="h-5 w-5 text-gold mt-0.5" />
+              <div>
+                <p className="text-xs uppercase tracking-wider text-muted-foreground">Presented at</p>
+                <p className="font-medium">Industry Academia Conclave · NIT Jamshedpur</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="lg:col-span-2 space-y-4">
+          <UploadSlot storageKey="herd-1" label="HERD Health · Image 1" aspect="aspect-[4/3]" />
+          <div className="grid grid-cols-2 gap-4">
+            <UploadSlot storageKey="herd-2" label="Image 2" aspect="aspect-square" />
+            <UploadSlot storageKey="herd-3" label="Image 3" aspect="aspect-square" />
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+function ProjectCard({ id, title, subtitle, year, description, achievement, achievementPlace, presentedAt, features, slot }: {
+  id: string; title: string; subtitle?: string; year: string; description: string;
+  achievement?: string; achievementPlace?: string; presentedAt?: string; features?: string[]; slot: string;
+}) {
+  return (
+    <article className="group rounded-3xl bg-card border border-border overflow-hidden shadow-[var(--shadow-card)] hover:-translate-y-1 hover:border-forest/30 transition-all duration-300">
+      <UploadSlot storageKey={slot} label={`${title} · Upload Image`} aspect="aspect-[16/10]" className="rounded-none border-0 border-b border-border" />
+      <div className="p-7">
+        <div className="flex items-start justify-between gap-4 mb-2">
+          <div>
+            <h3 className="font-display text-2xl font-semibold">{title}</h3>
+            {subtitle && <p className="text-sm text-muted-foreground mt-1">{subtitle}</p>}
+          </div>
+          <span className="shrink-0 text-xs font-medium bg-forest/10 text-forest px-3 py-1 rounded-full">{year}</span>
+        </div>
+        <p className="text-foreground/80 leading-relaxed text-sm mt-3">{description}</p>
+        {features && (
+          <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-y-1.5 gap-x-3 text-sm text-muted-foreground">
+            {features.map(f => <li key={f} className="flex items-start gap-2"><span className="mt-2 h-1 w-1 rounded-full bg-gold shrink-0" />{f}</li>)}
+          </ul>
+        )}
+        {(achievement || presentedAt) && (
+          <div className="mt-5 pt-5 border-t border-border space-y-2">
+            {achievement && (
+              <div className="flex items-center gap-2 text-sm">
+                <Trophy className="h-4 w-4 text-gold" />
+                <span className="font-medium">{achievement}</span>
+                {achievementPlace && <span className="text-muted-foreground">· {achievementPlace}</span>}
+              </div>
+            )}
+            {presentedAt && (
+              <div className="flex items-center gap-2 text-sm">
+                <Mic2 className="h-4 w-4 text-forest" />
+                <span className="text-muted-foreground">{presentedAt}</span>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function Projects() {
+  return (
+    <Section id="projects" eyebrow="Projects" title="Things I've built and learned from.">
+      <div className="grid md:grid-cols-2 gap-7">
+        <ProjectCard
+          id="oscar" slot="oscar-img"
+          title="OSCAR" subtitle="Omni Present Smart Companion and Assistant Robot" year="2024"
+          description="A Bluetooth-controlled companion and assistant robot developed for learning, interaction, and robotics experimentation."
+          achievement="Runner-Up" achievementPlace="SRIJAN 2024"
+        />
+        <ProjectCard
+          id="eco-hub" slot="ecohub-img"
+          title="Smart Industrial Eco Hub" year="2024"
+          description="A sustainable smart city model integrating renewable energy and environmental technologies."
+          features={["Automatic Solar Tracking", "Solar Powered Air Filtration", "Wireless EV Charging Concept", "Piezoelectric Energy Generation", "Renewable Energy Integration"]}
+          achievement="Winner" achievementPlace="SRIJAN 2024"
+          presentedAt="Industry Academia Conclave 2024"
+        />
+        <ProjectCard
+          id="eco-plaza" slot="ecoplaza-img"
+          title="Smart Eco Plaza" year="2024"
+          description="A smart city concept promoting renewable energy, sustainability, and future-ready infrastructure."
+          achievement="Second Runner-Up" achievementPlace="OJASS Alpha 2024 · NIT Jamshedpur"
+        />
+      </div>
+    </Section>
+  );
+}
+
+function Building() {
+  const items = [
+    { icon: Bot, label: "Robotics", text: "Tinkering with motors, sensors, and behaviour." },
+    { icon: Wifi, label: "IoT Systems", text: "Connected devices that send useful signals." },
+    { icon: Cpu, label: "Arduino", text: "Prototyping ideas on microcontrollers." },
+    { icon: Sparkles, label: "AI Applications", text: "Bringing intelligence into real products." },
+    { icon: Lightbulb, label: "Future Projects", text: "Notebooks full of ideas waiting their turn." },
+  ];
+  return (
+    <Section id="building" eyebrow="Currently Building" title="Where my curiosity is pointed right now.">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {items.map(({ icon: Icon, label, text }) => (
+          <div key={label} className="group rounded-3xl border border-border bg-card p-6 hover:bg-forest hover:text-primary-foreground hover:border-forest transition-all duration-300 cursor-default">
+            <Icon className="h-6 w-6 text-forest group-hover:text-gold transition-colors" />
+            <h3 className="font-display text-lg font-semibold mt-4">{label}</h3>
+            <p className="text-sm text-muted-foreground group-hover:text-primary-foreground/80 mt-1.5 leading-relaxed">{text}</p>
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function Timeline() {
+  const events = [
+    { year: "2025", title: "HERD Health", note: "Presented at Industry Academia Conclave" },
+    { year: "2024", title: "OSCAR", note: "Runner-Up · SRIJAN 2024" },
+    { year: "2024", title: "Smart Industrial Eco Hub", note: "Winner · SRIJAN 2024" },
+    { year: "2024", title: "Smart Industrial Eco Hub", note: "Presented at Industry Academia Conclave" },
+    { year: "2024", title: "Smart Eco Plaza", note: "Second Runner-Up · OJASS Alpha 2024" },
+  ];
+  return (
+    <Section id="timeline" eyebrow="Milestones" title="A short timeline of moments.">
+      <ol className="relative border-l-2 border-border ml-3 space-y-7">
+        {events.map((e, i) => (
+          <li key={i} className="pl-8 relative">
+            <span className="absolute -left-[11px] top-1.5 h-5 w-5 rounded-full bg-card border-2 border-forest grid place-items-center">
+              <span className="h-1.5 w-1.5 rounded-full bg-forest" />
+            </span>
+            <div className="rounded-2xl bg-card border border-border p-5 hover:border-forest/30 transition-colors">
+              <div className="flex items-baseline gap-3 flex-wrap">
+                <span className="font-display text-xl font-semibold text-forest">{e.year}</span>
+                <h3 className="font-medium">{e.title}</h3>
+              </div>
+              <p className="text-sm text-muted-foreground mt-1">{e.note}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  );
+}
+
+function Highlights() {
+  const items = [
+    { icon: Trophy, label: "3 Competition Achievements" },
+    { icon: Mic2, label: "Multiple Technical Presentations" },
+    { icon: Bot, label: "Robotics Projects" },
+    { icon: Leaf, label: "Smart City Projects" },
+    { icon: Radio, label: "IoT Projects" },
+    { icon: Wrench, label: "Student Builder" },
+  ];
+  return (
+    <Section eyebrow="Highlights" title="A quick snapshot.">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        {items.map(({ icon: Icon, label }) => (
+          <div key={label} className="rounded-2xl bg-card border border-border p-5 flex items-center gap-3 hover:border-gold/50 transition-colors">
+            <div className="h-10 w-10 rounded-xl bg-gold/15 text-[oklch(0.45_0.08_80)] grid place-items-center shrink-0">
+              <Icon className="h-5 w-5" />
+            </div>
+            <span className="text-sm font-medium">{label}</span>
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="contact" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
+      <div className="relative overflow-hidden rounded-[2rem] bg-forest text-primary-foreground p-10 md:p-16">
+        <div className="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-gold/20 blur-3xl" />
+        <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-primary-foreground/5 blur-3xl" />
+        <div className="relative max-w-2xl">
+          <p className="text-xs uppercase tracking-[0.18em] text-gold font-medium mb-4">Contact</p>
+          <h2 className="font-display text-3xl md:text-5xl font-semibold text-balance">Let's Connect</h2>
+          <p className="mt-5 text-primary-foreground/85 leading-relaxed text-lg">
+            Open to collaborations, project discussions, and learning opportunities.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 rounded-full bg-gold text-[oklch(0.2_0_0)] px-5 py-3 text-sm font-medium hover:opacity-90 transition">
+              <Mail className="h-4 w-4" /> {EMAIL}
+            </a>
+            <a href={LINKEDIN} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 border border-primary-foreground/20 px-5 py-3 text-sm font-medium hover:bg-primary-foreground/15 transition">
+              <Linkedin className="h-4 w-4" /> LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="border-t border-border">
+      <div className="mx-auto max-w-6xl px-5 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-muted-foreground">
+        <p>© {new Date().getFullYear()} Priyanshu Anand. Built with curiosity.</p>
+        <div className="flex items-center gap-5">
+          <a href={LINKEDIN} target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors">LinkedIn</a>
+          <a href={`mailto:${EMAIL}`} className="hover:text-foreground transition-colors">Email</a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="min-h-screen bg-background text-foreground">
+      <Nav />
+      <Hero />
+      <WhyIBuild />
+      <Featured />
+      <Projects />
+      <Building />
+      <Timeline />
+      <Highlights />
+      <Contact />
+      <Footer />
+    </main>
   );
 }
