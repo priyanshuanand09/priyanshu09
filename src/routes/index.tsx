@@ -183,10 +183,27 @@ function WhyIBuild() {
 }
 
 function Featured() {
-  const features = ["Temperature Monitoring", "Heart Rate Monitoring", "Activity Tracking", "GPS Tracking", "AI-Assisted Health Insights", "SMS Alerts", "Monitoring Dashboard"];
-  const tech = ["Arduino Uno", "Arduino Nano", "GPS Module", "GSM Module", "Sensors", "IoT", "Gemini AI"];
+  const features = [
+    "Real-Time Temperature Monitoring",
+    "Heart Rate Monitoring",
+    "Activity Tracking and Movement Analysis",
+    "GPS-Based Location Tracking",
+    "AI-Assisted Health Insights",
+    "SMS Alerts for Critical Notifications",
+    "Website-Based Monitoring Dashboard",
+  ];
+  const tech = [
+    "Arduino Uno",
+    "Arduino Nano",
+    "Temperature Sensor",
+    "Heart Rate Sensor",
+    "GPS Module",
+    "GSM/SIM Module",
+    "IoT",
+    "Gemini AI",
+  ];
   return (
-    <Section id="featured" eyebrow="Featured Project" title="HERD Health — IoT for animal wellbeing.">
+    <Section id="featured" eyebrow="Featured Project" title="Health Herd — IoT for animal wellbeing.">
       <div className="grid lg:grid-cols-5 gap-8">
         <div className="lg:col-span-3 space-y-6">
           <div className="rounded-3xl bg-card border border-border p-7 md:p-9 shadow-[var(--shadow-card)]">
@@ -194,11 +211,19 @@ function Featured() {
               <span className="text-xs font-medium bg-forest/10 text-forest px-3 py-1 rounded-full">2025</span>
               <span className="text-xs font-medium bg-gold/15 text-[oklch(0.45_0.08_80)] px-3 py-1 rounded-full">Presented at NIT Jamshedpur</span>
             </div>
-            <p className="text-foreground/85 leading-relaxed text-lg">
-              An IoT-based animal health monitoring and GPS tracking system designed to improve livestock and pet healthcare through real-time monitoring and intelligent insights.
-            </p>
+            <div className="space-y-4 text-foreground/85 leading-relaxed">
+              <p className="text-lg">
+                Health Herd is an IoT-based animal health monitoring and GPS tracking system designed to improve livestock and pet healthcare through real-time monitoring and intelligent insights.
+              </p>
+              <p>
+                The idea behind Health Herd was to create an affordable solution that helps farmers and pet owners monitor their animals remotely while enabling early detection of health issues.
+              </p>
+              <p>
+                The project combines sensors, IoT systems, GPS tracking, communication modules, and AI-assisted insights to provide real-time information about an animal's health and location.
+              </p>
+            </div>
             <div className="mt-7">
-              <p className="text-xs uppercase tracking-wider text-muted-foreground mb-3">Features</p>
+              <p className="text-xs uppercase tracking-wider text-muted-foreground mb-3">Key Features</p>
               <div className="flex flex-wrap gap-2">
                 {features.map(f => (
                   <span key={f} className="text-sm bg-beige border border-border rounded-full px-3 py-1.5">{f}</span>
@@ -206,7 +231,7 @@ function Featured() {
               </div>
             </div>
             <div className="mt-6">
-              <p className="text-xs uppercase tracking-wider text-muted-foreground mb-3">Technologies</p>
+              <p className="text-xs uppercase tracking-wider text-muted-foreground mb-3">Technologies Used</p>
               <div className="flex flex-wrap gap-2">
                 {tech.map(t => (
                   <span key={t} className="text-sm text-forest border border-forest/30 rounded-full px-3 py-1.5">{t}</span>
@@ -220,13 +245,22 @@ function Featured() {
                 <p className="font-medium">Industry Academia Conclave · NIT Jamshedpur</p>
               </div>
             </div>
+            <div className="mt-6">
+              <Link
+                to="/projects/$slug"
+                params={{ slug: "health-herd" }}
+                className="inline-flex items-center gap-2 rounded-full bg-forest text-primary-foreground px-5 py-2.5 text-sm font-medium hover:opacity-90 transition"
+              >
+                Read full project <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </div>
         <div className="lg:col-span-2 space-y-4">
-          <UploadSlot storageKey="herd-1" label="HERD Health · Image 1" aspect="aspect-[4/3]" />
+          <UploadSlot storageKey="health-herd-1" label="Upload Health Herd Image 1" aspect="aspect-[4/3]" />
           <div className="grid grid-cols-2 gap-4">
-            <UploadSlot storageKey="herd-2" label="Image 2" aspect="aspect-square" />
-            <UploadSlot storageKey="herd-3" label="Image 3" aspect="aspect-square" />
+            <UploadSlot storageKey="health-herd-2" label="Image 2" aspect="aspect-square" />
+            <UploadSlot storageKey="health-herd-3" label="Image 3" aspect="aspect-square" />
           </div>
         </div>
       </div>
@@ -234,14 +268,14 @@ function Featured() {
   );
 }
 
-function ProjectCard({ id, title, subtitle, year, description, achievement, achievementPlace, presentedAt, features, slot }: {
-  id: string; title: string; subtitle?: string; year: string; description: string;
+function ProjectCard({ slug, title, subtitle, year, description, achievement, achievementPlace, presentedAt, features, slot }: {
+  slug: string; title: string; subtitle?: string; year: string; description: string;
   achievement?: string; achievementPlace?: string; presentedAt?: string; features?: string[]; slot: string;
 }) {
   return (
-    <article className="group rounded-3xl bg-card border border-border overflow-hidden shadow-[var(--shadow-card)] hover:-translate-y-1 hover:border-forest/30 transition-all duration-300">
+    <article className="group rounded-3xl bg-card border border-border overflow-hidden shadow-[var(--shadow-card)] hover:-translate-y-1 hover:border-forest/30 transition-all duration-300 flex flex-col">
       <UploadSlot storageKey={slot} label={`${title} · Upload Image`} aspect="aspect-[16/10]" className="rounded-none border-0 border-b border-border" />
-      <div className="p-7">
+      <div className="p-7 flex-1 flex flex-col">
         <div className="flex items-start justify-between gap-4 mb-2">
           <div>
             <h3 className="font-display text-2xl font-semibold">{title}</h3>
@@ -272,6 +306,15 @@ function ProjectCard({ id, title, subtitle, year, description, achievement, achi
             )}
           </div>
         )}
+        <div className="mt-6 pt-2">
+          <Link
+            to="/projects/$slug"
+            params={{ slug }}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-forest hover:gap-2.5 transition-all"
+          >
+            View project <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
       </div>
     </article>
   );
@@ -282,13 +325,13 @@ function Projects() {
     <Section id="projects" eyebrow="Projects" title="Things I've built and learned from.">
       <div className="grid md:grid-cols-2 gap-7">
         <ProjectCard
-          id="oscar" slot="oscar-img"
+          slug="oscar" slot="oscar-img"
           title="OSCAR" subtitle="Omni Present Smart Companion and Assistant Robot" year="2024"
           description="A Bluetooth-controlled companion and assistant robot developed for learning, interaction, and robotics experimentation."
           achievement="Runner-Up" achievementPlace="SRIJAN 2024"
         />
         <ProjectCard
-          id="eco-hub" slot="ecohub-img"
+          slug="smart-industrial-eco-hub" slot="ecohub-img"
           title="Smart Industrial Eco Hub" year="2024"
           description="A sustainable smart city model integrating renewable energy and environmental technologies."
           features={["Automatic Solar Tracking", "Solar Powered Air Filtration", "Wireless EV Charging Concept", "Piezoelectric Energy Generation", "Renewable Energy Integration"]}
@@ -296,12 +339,15 @@ function Projects() {
           presentedAt="Industry Academia Conclave 2024"
         />
         <ProjectCard
-          id="eco-plaza" slot="ecoplaza-img"
+          slug="smart-eco-plaza" slot="ecoplaza-img"
           title="Smart Eco Plaza" year="2024"
           description="A smart city concept promoting renewable energy, sustainability, and future-ready infrastructure."
           achievement="Second Runner-Up" achievementPlace="OJASS Alpha 2024 · NIT Jamshedpur"
         />
       </div>
+      <p className="mt-6 text-sm text-muted-foreground">
+        Tip: click any project to read the full story, technologies, and learnings.
+      </p>
     </Section>
   );
 }
@@ -331,7 +377,7 @@ function Building() {
 
 function Timeline() {
   const events = [
-    { year: "2025", title: "HERD Health", note: "Presented at Industry Academia Conclave" },
+    { year: "2025", title: "Health Herd", note: "Presented at Industry Academia Conclave" },
     { year: "2024", title: "OSCAR", note: "Runner-Up · SRIJAN 2024" },
     { year: "2024", title: "Smart Industrial Eco Hub", note: "Winner · SRIJAN 2024" },
     { year: "2024", title: "Smart Industrial Eco Hub", note: "Presented at Industry Academia Conclave" },
