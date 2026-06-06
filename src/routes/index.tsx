@@ -143,7 +143,7 @@ function Hero() {
                 style={{ animationDelay: delay }}
                 className={`pointer-events-none absolute z-10 h-11 w-11 md:h-12 md:w-12 rounded-2xl bg-card border border-border shadow-[var(--shadow-card)] grid place-items-center text-forest ${className}`}
               >
-                <Icon className="h-5 w-5 md:h-5.5 md:w-5.5" />
+                <Icon className="h-5 w-5" />
               </div>
             ))}
             <div className="absolute -bottom-4 -left-4 rounded-2xl bg-card border border-border px-4 py-3 shadow-[var(--shadow-card)]">
