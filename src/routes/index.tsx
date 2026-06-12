@@ -479,7 +479,7 @@ function Footer() {
 
 function Index() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="relative z-10 min-h-screen text-foreground">
       <Nav />
       <Hero />
       <WhyIBuild />
