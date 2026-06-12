@@ -218,3 +218,59 @@
   .lov-tap-ripple { display: none; }
   .lov-press { transform: none; }
 }
+
+/* Cursor click pulse (desktop) */
+@keyframes lov-cursor-pulse {
+  0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.5; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+.lov-cursor-pulse {
+  position: fixed;
+  width: 80px;
+  height: 80px;
+  border-radius: 9999px;
+  border: 1.5px solid color-mix(in oklab, var(--primary) 55%, transparent);
+  pointer-events: none;
+  z-index: 9997;
+  animation: lov-cursor-pulse 550ms ease-out forwards;
+}
+
+/* Subtle animated tech grid background */
+@keyframes lov-grid-drift {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 80px 80px, 80px 80px; }
+}
+.lov-bg-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--primary) 18%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--primary) 18%, transparent) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px;
+  opacity: 0.06;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 0%, transparent 75%);
+  animation: lov-grid-drift 30s linear infinite;
+}
+@keyframes lov-line-sweep {
+  0% { transform: translateX(-30%); opacity: 0; }
+  20% { opacity: 0.5; }
+  80% { opacity: 0.5; }
+  100% { transform: translateX(130%); opacity: 0; }
+}
+.lov-bg-line {
+  position: fixed;
+  left: 0;
+  height: 1px;
+  width: 30%;
+  background: linear-gradient(to right, transparent, color-mix(in oklab, var(--primary) 50%, transparent), transparent);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.08;
+  animation: lov-line-sweep 14s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lov-bg-grid { animation: none; }
+  .lov-bg-line { display: none; }
+}
