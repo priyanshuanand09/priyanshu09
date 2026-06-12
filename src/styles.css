@@ -182,3 +182,39 @@
 }
 .animate-float { animation: float-soft 6s ease-in-out infinite; }
 .animate-float-alt { animation: float-soft-alt 7s ease-in-out infinite; }
+
+/* Premium cursor: hide native cursor on fine-pointer devices when active */
+@media (hover: hover) and (pointer: fine) {
+  html.has-premium-cursor,
+  html.has-premium-cursor * {
+    cursor: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.has-premium-cursor,
+  html.has-premium-cursor * { cursor: auto !important; }
+}
+
+/* Mobile tap ripple */
+@keyframes lov-ripple {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.35; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+.lov-tap-ripple {
+  position: fixed;
+  width: 120px;
+  height: 120px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 35%, transparent) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 9999;
+  animation: lov-ripple 600ms ease-out forwards;
+}
+.lov-press {
+  transform: scale(0.97);
+  transition: transform 120ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lov-tap-ripple { display: none; }
+  .lov-press { transform: none; }
+}
