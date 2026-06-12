@@ -52,15 +52,15 @@ function Nav() {
   return (
     <header className="sticky top-0 z-40 backdrop-blur-md bg-background/75 border-b border-border/60">
       <nav className="mx-auto max-w-6xl px-5 h-16 flex items-center justify-between">
-        <a href="#top" className="font-display text-lg font-semibold tracking-tight">
+        <a href="#top" data-cursor="nav" data-cursor-label="HOME" className="font-display text-lg font-semibold tracking-tight">
           Priyanshu<span className="text-forest">.</span>
         </a>
         <div className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
           {links.map(([id, label]) => (
-            <a key={id} href={`#${id}`} className="hover:text-foreground transition-colors">{label}</a>
+            <a key={id} href={`#${id}`} data-cursor="nav" data-cursor-label={label} className="hover:text-foreground transition-colors">{label}</a>
           ))}
         </div>
-        <a href={`mailto:${EMAIL}`} className="hidden sm:inline-flex items-center gap-2 rounded-full bg-forest text-primary-foreground px-4 py-2 text-sm font-medium hover:opacity-90 transition">
+        <a href={`mailto:${EMAIL}`} data-cursor-label="CONNECT" className="hidden sm:inline-flex items-center gap-2 rounded-full bg-forest text-primary-foreground px-4 py-2 text-sm font-medium hover:opacity-90 transition">
           <Mail className="h-4 w-4" /> Say hi
         </a>
       </nav>
@@ -116,13 +116,13 @@ function Hero() {
             <p>I enjoy experimenting, creating prototypes, and learning through the process.</p>
           </div>
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-forest text-primary-foreground px-5 py-3 text-sm font-medium hover:opacity-90 transition hover-scale">
+            <a href="#projects" data-cursor-label="EXPLORE" className="inline-flex items-center gap-2 rounded-full bg-forest text-primary-foreground px-5 py-3 text-sm font-medium hover:opacity-90 transition hover-scale">
               View Projects <ArrowRight className="h-4 w-4" />
             </a>
-            <a href={LINKEDIN} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-card border border-border px-5 py-3 text-sm font-medium hover:border-forest/40 transition">
+            <a href={LINKEDIN} target="_blank" rel="noreferrer" data-cursor-label="OPEN" className="inline-flex items-center gap-2 rounded-full bg-card border border-border px-5 py-3 text-sm font-medium hover:border-forest/40 transition">
               <Linkedin className="h-4 w-4" /> LinkedIn
             </a>
-            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 rounded-full bg-card border border-border px-5 py-3 text-sm font-medium hover:border-forest/40 transition">
+            <a href={`mailto:${EMAIL}`} data-cursor-label="CONNECT" className="inline-flex items-center gap-2 rounded-full bg-card border border-border px-5 py-3 text-sm font-medium hover:border-forest/40 transition">
               <Mail className="h-4 w-4" /> Email
             </a>
           </div>
@@ -249,6 +249,7 @@ function Featured() {
               <Link
                 to="/projects/$slug"
                 params={{ slug: "health-herd" }}
+                data-cursor-label="VIEW PROJECT →"
                 className="inline-flex items-center gap-2 rounded-full bg-forest text-primary-foreground px-5 py-2.5 text-sm font-medium hover:opacity-90 transition"
               >
                 Read full project <ArrowRight className="h-4 w-4" />
@@ -279,7 +280,7 @@ function ProjectCard({ slug, title, subtitle, year, description, achievement, ac
   achievement?: string; achievementPlace?: string; presentedAt?: string; features?: string[]; slot: string;
 }) {
   return (
-    <article className="group rounded-3xl bg-card border border-border overflow-hidden shadow-[var(--shadow-card)] hover:-translate-y-1 hover:border-forest/30 transition-all duration-300 flex flex-col">
+    <article data-cursor="card" data-cursor-label="VIEW PROJECT →" className="group rounded-3xl bg-card border border-border overflow-hidden shadow-[var(--shadow-card)] hover:-translate-y-1 hover:border-forest/30 hover:shadow-[0_0_0_1px_color-mix(in_oklab,var(--primary)_25%,transparent),0_20px_50px_-20px_color-mix(in_oklab,var(--primary)_30%,transparent)] transition-all duration-300 flex flex-col">
       <UploadSlot storageKey={slot} label={`${title} · Upload Image`} placeholderLabel="Project Image" aspect="aspect-[16/10]" className="rounded-none border-0 border-b border-border" />
       <div className="p-7 flex-1 flex flex-col">
         <div className="flex items-start justify-between gap-4 mb-2">
@@ -393,9 +394,9 @@ function Timeline() {
     <Section id="timeline" eyebrow="Milestones" title="A short timeline of moments.">
       <ol className="relative border-l-2 border-border ml-3 space-y-7">
         {events.map((e, i) => (
-          <li key={i} className="pl-8 relative">
+          <li key={i} data-cursor="milestone" data-cursor-label="MILESTONE" className="pl-8 relative group/milestone">
             <span className="absolute -left-[11px] top-1.5 h-5 w-5 rounded-full bg-card border-2 border-forest grid place-items-center">
-              <span className="h-1.5 w-1.5 rounded-full bg-forest" />
+              <span className="h-1.5 w-1.5 rounded-full bg-forest group-hover/milestone:shadow-[0_0_0_6px_color-mix(in_oklab,var(--primary)_25%,transparent)] transition-shadow" />
             </span>
             <div className="rounded-2xl bg-card border border-border p-5 hover:border-forest/30 transition-colors">
               <div className="flex items-baseline gap-3 flex-wrap">
@@ -449,10 +450,10 @@ function Contact() {
             Open to collaborations, project discussions, and learning opportunities.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 rounded-full bg-gold text-[oklch(0.2_0_0)] px-5 py-3 text-sm font-medium hover:opacity-90 transition">
+            <a href={`mailto:${EMAIL}`} data-cursor-label="CONNECT" className="inline-flex items-center gap-2 rounded-full bg-gold text-[oklch(0.2_0_0)] px-5 py-3 text-sm font-medium hover:opacity-90 transition">
               <Mail className="h-4 w-4" /> {EMAIL}
             </a>
-            <a href={LINKEDIN} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 border border-primary-foreground/20 px-5 py-3 text-sm font-medium hover:bg-primary-foreground/15 transition">
+            <a href={LINKEDIN} target="_blank" rel="noreferrer" data-cursor-label="OPEN" className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 border border-primary-foreground/20 px-5 py-3 text-sm font-medium hover:bg-primary-foreground/15 transition">
               <Linkedin className="h-4 w-4" /> LinkedIn
             </a>
           </div>
@@ -478,7 +479,7 @@ function Footer() {
 
 function Index() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="relative z-10 min-h-screen text-foreground">
       <Nav />
       <Hero />
       <WhyIBuild />
