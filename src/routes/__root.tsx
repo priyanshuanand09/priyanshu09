@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { PremiumCursor } from "../components/PremiumCursor";
 import { TouchRipple } from "../components/TouchRipple";
+import { TechBackground } from "../components/TechBackground";
 
 function NotFoundComponent() {
   return (
@@ -125,6 +126,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <TechBackground />
       <Outlet />
       <PremiumCursor />
       <TouchRipple />
