@@ -26,7 +26,7 @@ export const projects: Project[] = [
   {
     slug: "health-herd",
     title: "Health Herd",
-    year: "2025",
+    year: "2035",
     icon: Activity,
     short:
       "IoT-based animal health and GPS tracking system for early alerts on livestock and pet wellbeing.",
