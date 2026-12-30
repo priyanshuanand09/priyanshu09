@@ -1,5 +1,3 @@
-import type { LucideIcon } from "lucide-react";
-import { Activity, Bot, Leaf, Sun } from "lucide-react";
 import healthHerd1 from "@/assets/health-herd-1.jpeg.asset.json";
 import healthHerd2 from "@/assets/health-herd-2.jpeg.asset.json";
 import healthHerd3 from "@/assets/health-herd-3.jpeg.asset.json";
@@ -19,7 +17,7 @@ export type Project = {
   status?: string;
   imageSlots: { storageKey: string; label: string }[];
   images?: { url: string; alt: string }[];
-  icon: LucideIcon;
+  icon: "activity" | "bot" | "leaf" | "sun";
 };
 
 export const projects: Project[] = [
@@ -27,7 +25,7 @@ export const projects: Project[] = [
     slug: "health-herd",
     title: "Health Herd",
     year: "2035",
-    icon: Activity,
+    icon: "activity",
     short:
       "IoT-based animal health and GPS tracking system for early alerts on livestock and pet wellbeing.",
     overview:
@@ -81,7 +79,7 @@ export const projects: Project[] = [
     title: "OSCAR",
     subtitle: "Omni Present Smart Companion and Assistant Robot",
     year: "2024",
-    icon: Bot,
+    icon: "bot",
     short:
       "A Bluetooth-controlled companion and assistant robot developed for learning, interaction, and robotics experimentation.",
     overview:
@@ -108,7 +106,7 @@ export const projects: Project[] = [
     slug: "smart-industrial-eco-hub",
     title: "Smart Industrial Eco Hub",
     year: "2024",
-    icon: Sun,
+    icon: "sun",
     short:
       "A sustainable smart city model integrating renewable energy and environmental technologies.",
     overview:
@@ -139,7 +137,7 @@ export const projects: Project[] = [
     slug: "smart-eco-plaza",
     title: "Smart Eco Plaza",
     year: "2024",
-    icon: Leaf,
+    icon: "leaf",
     short:
       "A smart city concept promoting renewable energy, sustainability, and future-ready infrastructure.",
     overview:
