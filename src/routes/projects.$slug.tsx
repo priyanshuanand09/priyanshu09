@@ -1,7 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, Trophy, Mic2, Sparkles, Cpu, Lightbulb, ListChecks } from "lucide-react";
+import {
+  Activity, ArrowLeft, Bot, Cpu, Leaf, Lightbulb, ListChecks, Mic2, Sparkles, Sun, Trophy,
+} from "lucide-react";
 import { UploadSlot } from "@/components/UploadSlot";
 import { getProject, projects, type Project } from "@/lib/projects";
+
+const projectIcons = { activity: Activity, bot: Bot, leaf: Leaf, sun: Sun };
 
 export const Route = createFileRoute("/projects/$slug")({
   head: ({ params }) => {
@@ -64,6 +68,7 @@ function Chip({ children, variant = "beige" }: { children: React.ReactNode; vari
 
 function ProjectPage() {
   const { project } = Route.useLoaderData() as { project: Project };
+  const ProjectIcon = projectIcons[project.icon];
 
   return (
     <main className="min-h-screen bg-background text-foreground animate-fade-in">
@@ -93,7 +98,7 @@ function ProjectPage() {
 
         <div className="flex items-center gap-3 mb-4">
           <span className="text-xs font-medium bg-forest/10 text-forest px-3 py-1 rounded-full">{project.year}</span>
-          <project.icon className="h-5 w-5 text-gold" />
+          <ProjectIcon className="h-5 w-5 text-gold" />
         </div>
         <h1 className="font-display text-4xl md:text-6xl font-semibold text-balance">{project.title}</h1>
         {project.subtitle && (
@@ -193,18 +198,21 @@ function ProjectPage() {
               <ul className="space-y-2">
                 {projects
                   .filter((p) => p.slug !== project.slug)
-                  .map((p) => (
-                    <li key={p.slug}>
-                      <Link
-                        to="/projects/$slug"
-                        params={{ slug: p.slug }}
-                        className="text-sm hover:text-forest transition-colors flex items-center gap-2"
-                      >
-                        <p.icon className="h-4 w-4 text-forest/70" />
-                        {p.title}
-                      </Link>
-                    </li>
-                  ))}
+                  .map((p) => {
+                    const Icon = projectIcons[p.icon];
+                    return (
+                      <li key={p.slug}>
+                        <Link
+                          to="/projects/$slug"
+                          params={{ slug: p.slug }}
+                          className="text-sm hover:text-forest transition-colors flex items-center gap-2"
+                        >
+                          <Icon className="h-4 w-4 text-forest/70" />
+                          {p.title}
+                        </Link>
+                      </li>
+                    );
+                  })}
               </ul>
             </div>
           </aside>
