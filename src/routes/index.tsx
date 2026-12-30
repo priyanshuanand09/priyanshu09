@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { UploadSlot } from "@/components/UploadSlot";
-import { Linkedin, Mail, ArrowRight, Cpu, Wifi, Bot, Sparkles, Lightbulb, Trophy, Mic2, Leaf, Radio, Wrench, Sigma } from "lucide-react";
+import { Linkedin, Mail, ArrowRight, Cpu, Wifi, Bot, Sparkles, Lightbulb, Trophy, Mic2, Leaf, Radio, Wrench, Sigma, Award, CheckCircle2 } from "lucide-react";
 import { projects } from "@/lib/projects";
 import profilePhoto from "@/assets/priyanshu-profile.jpeg.asset.json";
 import healthHerd1 from "@/assets/health-herd-1.jpeg.asset.json";
@@ -46,6 +46,7 @@ function Nav() {
     ["featured", "Health Herd"],
     ["projects", "Projects"],
     ["building", "Building"],
+    ["academics", "Academics"],
     ["timeline", "Milestones"],
     ["contact", "Contact"],
   ];
@@ -381,7 +382,80 @@ function Building() {
     </Section>
   );
 }
+function AcademicMilestones() {
+  const items = [
+    {
+      year: "2026",
+      category: "Mathematics Olympiad",
+      title: "IOQM 2026",
+      subtitle: "Indian Olympiad Qualifier in Mathematics",
+      score: "32 Marks",
+      summary:
+        "Qualified for the Regional Mathematical Olympiad (RMO) and earned the National Merit Certificate.",
+      highlights: [
+        "Score: 32 Marks",
+        "National Merit Certificate",
+        "Qualified for RMO",
+      ],
+    },
+  ];
 
+  return (
+    <Section
+      id="academics"
+      eyebrow="Academic Milestones"
+      title="Achievements & qualifications."
+    >
+      <div className="grid gap-6">
+        {items.map((item) => (
+          <article
+            key={item.title}
+            data-cursor="milestone"
+            data-cursor-label="ACHIEVEMENT"
+            className="rounded-3xl bg-card border border-border p-7 md:p-9 shadow-[var(--shadow-card)] hover:border-forest/30 hover:-translate-y-1 transition-all duration-300"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-3">
+                  <span className="text-xs font-medium bg-forest/10 text-forest px-3 py-1 rounded-full">
+                    {item.year}
+                  </span>
+                  <span className="text-xs font-medium bg-gold/15 text-[oklch(0.45_0.08_80)] px-3 py-1 rounded-full">
+                    {item.category}
+                  </span>
+                </div>
+                <h3 className="font-display text-2xl md:text-3xl font-semibold">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-muted-foreground mt-1">
+                  {item.subtitle}
+                </p>
+              </div>
+
+              <div className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-beige border border-border px-4 py-2 text-sm font-semibold text-forest">
+                <Award className="h-4 w-4 text-gold" />
+                {item.score}
+              </div>
+            </div>
+
+            <p className="mt-5 text-foreground/85 leading-relaxed max-w-2xl">
+              {item.summary}
+            </p>
+
+            <ul className="mt-6 pt-5 border-t border-border flex flex-wrap gap-x-6 gap-y-2.5 text-sm">
+              {item.highlights.map((h) => (
+                <li key={h} className="inline-flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-forest shrink-0" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </Section>
+  );
+}
 function Timeline() {
   const events = [
     { year: "2025", title: "Health Herd", note: "Presented at Industry Academia Conclave" },
@@ -486,6 +560,7 @@ function Index() {
       <Featured />
       <Projects />
       <Building />
+      <AcademicMilestones />
       <Timeline />
       <Highlights />
       <Contact />
